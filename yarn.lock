@@ -1185,6 +1185,46 @@
   dependencies:
     tslib "2.8.1"
 
+"@supabase/cli-darwin-arm64@3.8.0":
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/@supabase/cli-darwin-arm64/-/cli-darwin-arm64-3.8.0.tgz#270260979e9f2650dc5f0af1db8d304d621c0514"
+  integrity sha512-SiZPq584JZOPQK4NEK0KPlajuaI4xnIyIkGyKK6ZGPs7VPpr2Yy2XSSlRqSSanY+GbLHXQmHpC+hcGzXFQnerw==
+
+"@supabase/cli-darwin-x64@3.8.0":
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/@supabase/cli-darwin-x64/-/cli-darwin-x64-3.8.0.tgz#b348c66b6ebd2df1bac579bdda81e2011b9d9089"
+  integrity sha512-Q+XOLuaHet83Eleu4HzLlwxfP52FwLf3pGey0zxmNUSgDTj987fflw/52S0CbNpMtnRbACHtkaJ4mb5J3t0YUA==
+
+"@supabase/cli-linux-arm64-musl@3.8.0":
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/@supabase/cli-linux-arm64-musl/-/cli-linux-arm64-musl-3.8.0.tgz#d9645139894107b72eea4fcd08ce5842209d9a41"
+  integrity sha512-Z6uHaMszsF8PR+LfmPIaWWkBmvSk5XOPJE92srtxJiPIeQaGMXqJem8CXmUcBfeRWQxrv7KSeGU6H8BnfcAZqg==
+
+"@supabase/cli-linux-arm64@3.8.0":
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/@supabase/cli-linux-arm64/-/cli-linux-arm64-3.8.0.tgz#6b10d8c41db32ea62de7ca3a65c69c02261997b8"
+  integrity sha512-SO0JSNA54GFgWeSxpCzDcXFiFtpVDFV8c5qF7ijBxMYpIqo8zrjU2nln8Vj1nLxLqEYANtgBs61sgeDGQfE1+w==
+
+"@supabase/cli-linux-x64-musl@3.8.0":
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/@supabase/cli-linux-x64-musl/-/cli-linux-x64-musl-3.8.0.tgz#7fce8e2bcdab4c6dac5eb1dcab4019e8f9e64b14"
+  integrity sha512-6qbIDB7Ix5uDVM9HnvuK5bOLjA0zDvqTXuisyvocN5ESoZIRy9fNWF4V/nVtJRr6XlfMth+gS0M6yei6RXJd0g==
+
+"@supabase/cli-linux-x64@3.8.0":
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/@supabase/cli-linux-x64/-/cli-linux-x64-3.8.0.tgz#e412c6e262a7c31c0ec8e078e55b4b08126cf8d8"
+  integrity sha512-Q2D/0aJbegBa2KYcF683AocbbUX+B3idCBY+ptFdpCM8QMoU7v57iIBJJwWoU2ntYI5bu3TAsS1I5OSX2Yu77Q==
+
+"@supabase/cli-windows-arm64@3.8.0":
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/@supabase/cli-windows-arm64/-/cli-windows-arm64-3.8.0.tgz#e4af46a7f9fa040037d69f914cacb375356aa673"
+  integrity sha512-rnzgXpKMrQE3fy+hL9h/6rgCNegrWJt8Sj00869FuKc8eUrKkHAFS9c67ILHstYKg3ygvKiyROlspooQP9xgIQ==
+
+"@supabase/cli-windows-x64@3.8.0":
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/@supabase/cli-windows-x64/-/cli-windows-x64-3.8.0.tgz#2d056bc56401139f42907559494269fb0efa77f4"
+  integrity sha512-2w1qzg3DW4lxOMsYqstODx/NtxYCBZBYc5/YRALLAvRPgwXKh9CW04skv2pPiMXhfFuzY5VxhaihPOWQwE4RTw==
+
 "@supabase/functions-js@2.120.0":
   version "2.120.0"
   resolved "https://registry.yarnpkg.com/@supabase/functions-js/-/functions-js-2.120.0.tgz#bfe97b24962016fcb30c1e1a40ceb535aca22140"
@@ -4367,6 +4407,20 @@ sucrase@^3.35.0:
     pirates "^4.0.1"
     tinyglobby "^0.2.11"
     ts-interface-checker "^0.1.9"
+
+supabase@^3.8.0:
+  version "3.8.0"
+  resolved "https://registry.yarnpkg.com/supabase/-/supabase-3.8.0.tgz#1c053028d52011d4002e48c990740fc5560a0d88"
+  integrity sha512-vn7R4bNzeyVPfnFHEGx6oGkOxUwCD/A1Pt6pPyYkRDTgHK1vVK6PjRUFKwx7CHmUAn1CTuniZPMwOKspXWlVdg==
+  optionalDependencies:
+    "@supabase/cli-darwin-arm64" "3.8.0"
+    "@supabase/cli-darwin-x64" "3.8.0"
+    "@supabase/cli-linux-arm64" "3.8.0"
+    "@supabase/cli-linux-arm64-musl" "3.8.0"
+    "@supabase/cli-linux-x64" "3.8.0"
+    "@supabase/cli-linux-x64-musl" "3.8.0"
+    "@supabase/cli-windows-arm64" "3.8.0"
+    "@supabase/cli-windows-x64" "3.8.0"
 
 supports-color@^10.0.0:
   version "10.2.2"

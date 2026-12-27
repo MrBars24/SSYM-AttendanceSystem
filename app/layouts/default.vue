@@ -24,6 +24,33 @@ async function logout() {
           <p class="text-xs text-gray-500">Youth Ministry Attendance</p>
         </div>
 
+        <NuxtLink
+          to="/ministries"
+          class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-amber-50 hover:text-amber-800"
+          active-class="bg-amber-50 text-amber-800"
+        >
+          <Building2 class="h-5 w-5" />
+          Ministries
+        </NuxtLink>
+
+        <NuxtLink
+          to="/members"
+          class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-amber-50 hover:text-amber-800"
+          active-class="bg-amber-50 text-amber-800"
+        >
+          <Building2 class="h-5 w-5" />
+          Members
+        </NuxtLink>
+
+        <NuxtLink
+          to="/events"
+          class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-amber-50 hover:text-amber-800"
+          active-class="bg-amber-50 text-amber-800"
+        >
+          <Building2 class="h-5 w-5" />
+          Events
+        </NuxtLink>
+
         <button
           @click="logout"
           class="ml-auto inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50"

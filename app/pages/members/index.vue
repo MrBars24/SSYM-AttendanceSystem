@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Users, Plus, Search, Pencil, UserCheck, UserX, X, Loader2 } from 'lucide-vue-next'
+import { Users, Plus, Search, Pencil, UserCheck, UserX, X, Loader2, QrCode } from 'lucide-vue-next'
 
 import type { Member, MemberForm } from '~/types/member'
 
@@ -30,6 +30,9 @@ const updatingStatus = ref<string | null>(null)
 const selectedMember = ref<Member | null>(null)
 const errorMessage = ref('')
 const successMessage = ref('')
+
+const showQrModal = ref(false)
+const qrMember = ref<Member | null>(null)
 
 const form = reactive<MemberForm>({
   first_name: '',
@@ -154,6 +157,15 @@ async function toggleStatus(member: Member) {
     updatingStatus.value = null
   }
 }
+
+
+
+function openQrModal(member: Member) {
+  qrMember.value = member
+  showQrModal.value = true
+}
+
+
 </script>
 
 <template>
@@ -285,6 +297,7 @@ async function toggleStatus(member: Member) {
               <th class="px-5 py-4">Member Code</th>
               <th class="px-5 py-4">Ministries</th>
               <th class="px-5 py-4">Status</th>
+              <th class="px-5 py-4">QR Pass</th>
               <th class="px-5 py-4 text-right">Actions</th>
             </tr>
           </thead>
@@ -332,6 +345,16 @@ async function toggleStatus(member: Member) {
               </td>
 
               <td class="px-5 py-4">
+                <button
+                  @click="openQrModal(member)"
+                  class="rounded-lg p-2 text-gray-500 hover:bg-amber-50 hover:text-amber-700"
+                  title="View member QR"
+                >
+                  <QrCode class="h-5 w-5" />
+                </button>
+              </td>
+
+              <td class="px-5 py-4">
                 <div class="flex justify-end gap-1">
                   <button
                     @click="openEditForm(member)"
@@ -367,6 +390,48 @@ async function toggleStatus(member: Member) {
           </tbody>
         </table>
       </div>
+    </div>
+
+    <!-- QR Pass Modal -->
+    <div
+      v-if="showQrModal"
+      class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-gray-950/60 p-4"
+      @click.self="showQrModal = false">
+      <section
+        class="relative my-auto w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-2xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="qr-modal-title">
+        <button
+          type="button"
+          class="absolute right-3 top-3 rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
+          aria-label="Close QR modal"
+          @click="showQrModal = false">
+          <X class="h-5 w-5" />
+        </button>
+
+        <div
+          class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+          <QrCode class="h-6 w-6" />
+        </div>
+
+        <h2 id="qr-modal-title" class="mt-4 text-lg font-bold text-gray-900">Member QR Pass</h2>
+
+        <p class="mt-1 text-sm text-gray-500">Present this code to an attendance officer.</p>
+
+        <div
+          class="mx-auto mt-5 flex h-64 w-64 max-w-full items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 text-sm text-gray-400"
+        >
+          QR preview will appear here
+        </div>
+        <p v-if="qrMember" class="mt-4 text-center font-semibold text-gray-900">
+          {{ qrMember.first_name }} {{ qrMember.last_name }}
+        </p>
+
+        <p v-if="qrMember" class="mt-1 text-center font-mono text-sm text-gray-500">
+          {{ qrMember.member_code }}
+        </p>
+      </section>
     </div>
 
     <!-- Registration / Edit modal -->
